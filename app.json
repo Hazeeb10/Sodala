@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Sodala",
+    "slug": "Sodala",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "scheme": "sodala",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sodala.chat",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Sodala needs access to your microphone to record voice notes.",
+        "NSCameraUsageDescription": "Sodala needs access to your camera to take photos.",
+        "NSPhotoLibraryUsageDescription": "Sodala needs access to your photos to share images."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0A"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.sodala.chat",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.VIBRATE",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#00D26A"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Sodala needs access to your photos to share images.",
+          "cameraPermission": "Sodala needs access to your camera to take photos."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Sodala needs access to your microphone to record voice notes."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b6f45525-7712-44d6-9a45-f692eba0d94c"
+      }
+    }
+  }
+}
