@@ -1,6 +1,6 @@
 // FREE AI powered by Groq (Llama 3.3 70B) — faster than Gemini, 30 req/min free
 // Get your free API key at: https://console.groq.com  (no credit card needed)
-const GROQ_API_KEY = 'GROQ_API_KEY_PLACEHOLDER';
+const GROQ_API_KEY = process.env.GROQ_API_KEY || import.meta.env.VITE_GROQ_API_KEY;
 
 const SYSTEM_PROMPT =
   'You are Sodala AI, a friendly and helpful assistant built into the Sodala chat app. ' +
@@ -10,7 +10,7 @@ const SYSTEM_PROMPT =
 export async function sendToGemini(history, onStatus) {
   if (!GROQ_API_KEY || GROQ_API_KEY === 'YOUR_GROQ_API_KEY') {
     throw new Error(
-      'AI key not set.\n\nGet a FREE key at console.groq.com → API Keys\nThen paste it into src/lib/gemini.js'
+      'AI key not set.\n\nGet a FREE key at console.groq.com → API Keys\nThen set the GROQ_API_KEY environment variable'
     );
   }
 
